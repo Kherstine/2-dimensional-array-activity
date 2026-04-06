@@ -1,0 +1,56 @@
+package main;
+
+public class whatever {
+
+	public static void main(String[] args) {
+		
+		int[][] numbers = {
+	            {120, 250, 789, 7},
+	            {58, 79, 31, 87},
+	            {8, 1, 2, 3},
+	            {99, 98, 97, 96}
+	        };
+		
+	        // print original array
+	        System.out.println("Original array:");
+	        printArray(numbers);
+	        // find where 1 is and change it to 50
+	        int row = -1;
+	        int col = -1;
+	        for (int i = 0; i < numbers.length; i++) {
+	            for (int j = 0; j < numbers[i].length; j++) {
+	                if (numbers[i][j] == 1) {
+	                    row = i;
+	                    col = j;
+	                    numbers[i][j] = 50; // replace 1 with 50
+	                }
+	            }
+	        }
+	        // print where we found the 1
+	        if (row != -1) {
+	            System.out.println("\nNumber 1 is at: [" + row + "][" + col + "]");
+	        } else {
+	            System.out.println("\nCouldn't find 1 bro 😭");
+	        }
+	        // print updated array
+	        System.out.println("\nAfter changing 1 to 50:");
+	        printArray(numbers);
+
+	        // make row 2 all zeros (row index 1)
+	        for (int j = 0; j < numbers[1].length; j++) {
+	            numbers[1][j] = 0;
+	        }
+	        // final output
+	        System.out.println("\nAfter turning row 2 into zeros:");
+	        printArray(numbers);
+	    }
+	    // simple method to print the array
+	    public static void printArray(int[][] arr) {
+	        for (int i = 0; i < arr.length; i++) {
+	            for (int j = 0; j < arr[i].length; j++) {
+	                System.out.print(arr[i][j] + "\t");
+	            }
+	            System.out.println();
+	        }
+	    }
+	}
