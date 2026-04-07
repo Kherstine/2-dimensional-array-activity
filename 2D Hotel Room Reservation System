@@ -1,0 +1,78 @@
+package main;
+import java.util.Scanner;
+
+public class whatever {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        int[][] hotel = new int[7][5];
+        int choice = 0;
+
+        while (choice != 4) {
+            System.out.println("\n=== HOTEL RESERVATION SYSTEM ===");
+            System.out.println("1. View Rooms");
+            System.out.println("2. Check In");
+            System.out.println("3. Check Out");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+
+            choice = input.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    // VIEW ROOMS
+                    for (int i = 6; i >= 0; i--) { // floor 7 to 1
+                        System.out.print("Floor " + (i + 1) + ": ");
+                        for (int j = 0; j < 5; j++) {
+                            System.out.print("[" + hotel[i][j] + "]");
+                        }
+                        System.out.println();
+                    }
+                    break;
+
+                case 2:
+                    // CHECK IN
+                    System.out.print("Enter floor (1-7): ");
+                    int fIn = input.nextInt();
+
+                    System.out.print("Enter room (1-5): ");
+                    int rIn = input.nextInt();
+
+                    if (hotel[fIn - 1][rIn - 1] == 0) {
+                        hotel[fIn - 1][rIn - 1] = 1;
+                        System.out.println("Check-in successful!");
+                    } else {
+                        System.out.println("Room already occupied!");
+                    }
+                    break;
+
+                case 3:
+                    // CHECK OUT
+                    System.out.print("Enter floor (1-7): ");
+                    int fOut = input.nextInt();
+
+                    System.out.print("Enter room (1-5): ");
+                    int rOut = input.nextInt();
+
+                    if (hotel[fOut - 1][rOut - 1] == 1) {
+                        hotel[fOut - 1][rOut - 1] = 0;
+                        System.out.println("Check-out successful!");
+                    } else {
+                        System.out.println("Room already empty!");
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+
+        input.close();
+    }
+}
